@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+    <!-- Importando jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #fdfdc9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #6c3a85;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            padding: 10px 12px;
+            border: 2px solid #c69fd5;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 250px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #a875bb;
+            box-shadow: 0 0 6px rgba(198, 159, 213, 0.6);
+        }
+
+        button {
+            background-color: #c69fd5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #b389c4;
+        }
+
+        ol {
+            list-style-type: decimal;
+            padding: 0;
+            width: 320px;
+        }
+
+        li {
+            background: white;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 5px solid #c69fd5;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        li:hover {
+            background-color: #f5eafd;
+        }
+
+        li.concluida {
+            text-decoration: line-through;
+            color: #888;
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📝 Lista de Tarefas</h1>
+
+    <form id="formTarefa">
+        <input type="text" id="nomeTarefa" placeholder="Digite uma tarefa..." required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <ol id="listaTarefas"></ol>
+
+    <script>
+        $(document).ready(function() {
+
+            // Quando o formulário for enviado
+            $("#formTarefa").on("submit", function(e) {
+                e.preventDefault(); // Evita o recarregamento da página
+
+                const tarefa = $("#nomeTarefa").val().trim();
+
+                if (tarefa !== "") {
+                    // Adiciona a tarefa como <li> na lista
+                    $("#listaTarefas").append("<li>" + tarefa + "</li>");
+                    $("#nomeTarefa").val(""); // Limpa o campo
+                }
+            });
+
+            // Ao clicar em uma tarefa, aplica ou remove o efeito de concluída
+            $("#listaTarefas").on("click", "li", function() {
+                $(this).toggleClass("concluida");
+            });
+        });
+    </script>
+</body>
+</html>
